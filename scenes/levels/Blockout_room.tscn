@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cbdrq1lfw4qyk"]
+
+[ext_resource type="PackedScene" uid="uid://b6y378d46ywva" path="res://scenes/levels/player.tscn" id="1_f3tlg"]
+[ext_resource type="PackedScene" uid="uid://clcv1rnoifqn3" path="res://scenes/levels/npc.tscn" id="2_uh732"]
+
+[node name="Node3D" type="Node3D" unique_id=1204000443]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1286704946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, 5)
+use_collision = true
+size = Vector3(10, 0.2, 10)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=364921341]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 5, 5, 0)
+use_collision = true
+size = Vector3(10, 0.2, 10)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1108922632]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, 10, 5, 5)
+use_collision = true
+size = Vector3(10, 0.2, 10)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=534984319]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, 0, 5, 5)
+use_collision = true
+size = Vector3(10, 0.2, 10)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=746952680]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=386952705 instance=ExtResource("1_f3tlg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=899718797]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 5, 10, 10)
+
+[node name="npc" parent="." unique_id=285045097 instance=ExtResource("2_uh732")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

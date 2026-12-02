@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b6y378d46ywva"]
+
+[ext_resource type="Script" uid="uid://crli0nfr88ubs" path="res://scripts/characters/player.gd" id="1_rggrj"]
+[ext_resource type="Texture2D" uid="uid://cwwmqr8edmyih" path="res://icon.svg" id="2_5pofk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3e1h7"]
+
+[node name="Player" type="CharacterBody3D" unique_id=386952705]
+script = ExtResource("1_rggrj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=256920076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 1)
+shape = SubResource("CapsuleShape3D_3e1h7")
+debug_color = Color(1.8289685e-06, 0.46755302, 0.64517796, 0.41960785)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=251232854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 1)
+billboard = 1
+texture = ExtResource("2_5pofk")

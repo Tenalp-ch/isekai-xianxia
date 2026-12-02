@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://clcv1rnoifqn3"]
+
+[ext_resource type="Script" uid="uid://bawjbk4ctkbmv" path="res://scripts/characters/npc.gd" id="1_ecmxt"]
+[ext_resource type="Texture2D" uid="uid://cwwmqr8edmyih" path="res://icon.svg" id="2_rsfg1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3e1h7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3e1h7"]
+radius = 5.0
+
+[node name="npc" type="CharacterBody3D" unique_id=386952705]
+script = ExtResource("1_ecmxt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=256920076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 5)
+shape = SubResource("CapsuleShape3D_3e1h7")
+debug_color = Color(1.8289685e-06, 0.46755302, 0.64517796, 0.41960785)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=251232854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 5)
+billboard = 1
+texture = ExtResource("2_rsfg1")
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=2010389397]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1550349484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 5)
+shape = SubResource("SphereShape3D_3e1h7")
