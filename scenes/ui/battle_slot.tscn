@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cy7jfu51oa3g8"]
+
+[ext_resource type="Script" uid="uid://7ujfjetouchk" path="res://scripts/ui/battle_slot.gd" id="1_r06b4"]
+
+[node name="BattleSlot" type="Panel" unique_id=1321557948]
+custom_minimum_size = Vector2(50, 50)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_r06b4")

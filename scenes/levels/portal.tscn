@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://f8utmy1ldtu5"]
+
+[ext_resource type="Script" uid="uid://b63t6u8yl0ob6" path="res://scripts/systems/portal.gd" id="1_or51j"]
+[ext_resource type="Texture2D" uid="uid://bm4tg70cpqdu3" path="res://assets/sprites/tile/tongyong.png" id="2_u5dg8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3e1h7"]
+size = Vector2(64, 58)
+
+[node name="Portal" type="StaticBody2D" unique_id=771902793]
+script = ExtResource("1_or51j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299072817]
+position = Vector2(33, 35)
+shape = SubResource("RectangleShape2D_3e1h7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1020379278]
+position = Vector2(33, 32)
+texture = ExtResource("2_u5dg8")

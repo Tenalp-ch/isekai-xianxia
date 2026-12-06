@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bgssdnvbttk6h"]
+
+[ext_resource type="Script" uid="uid://by723lmyvhom4" path="res://scripts/ui/dialogue_ui.gd" id="1_y3syv"]
+
+[node name="DialogueUI" type="CanvasLayer" unique_id=1657414751]
+script = ExtResource("1_y3syv")
+
+[node name="Panel" type="ColorRect" parent="." unique_id=1682576680]
+offset_left = 499.0
+offset_top = 488.0
+offset_right = 641.0
+offset_bottom = 539.0
+color = Color(1, 0.29411766, 0.7058824, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1148763808]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.282
+anchor_bottom = 0.78400004
+offset_right = -0.04403305
+offset_bottom = 0.01599884
+
+[node name="Label" type="Label" parent="Panel/MarginContainer" unique_id=646063025]
+layout_mode = 2
+text = "你好，旅行者"

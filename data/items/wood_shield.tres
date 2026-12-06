@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://fc8h62ith3oo"]
+
+[ext_resource type="Script" uid="uid://soinpotbi31k" path="res://data/items/item_data.gd" id="1_i5x8g"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_pol0f"]
+
+[resource]
+script = ExtResource("1_i5x8g")
+name = "盾"
+icon = SubResource("PlaceholderTexture2D_pol0f")
+armor = 5
+grid_size = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://soinpotbi31k"

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b1xj5dj6x2wlf"]
+
+[ext_resource type="Script" uid="uid://dy8hdimp8mr34" path="res://scripts/systems/combat_zone.gd" id="1_8jbhr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3e1h7"]
+size = Vector2(107, 91)
+
+[node name="CombatZone" type="Area2D" unique_id=1810782914]
+script = ExtResource("1_8jbhr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=447438865]
+shape = SubResource("RectangleShape2D_3e1h7")

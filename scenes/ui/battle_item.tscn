@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c6813ixjuoosp"]
+
+[ext_resource type="Script" uid="uid://csi41dabx6khl" path="res://scripts/ui/battle_item.gd" id="1_lpc6r"]
+
+[node name="BattleItem" type="TextureRect" unique_id=2039178066]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_lpc6r")
+
+[node name="Label" type="Label" parent="." unique_id=670775477]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
