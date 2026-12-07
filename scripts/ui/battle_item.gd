@@ -11,10 +11,11 @@ func setup(data: ItemData) -> void:
 	stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 
 # 拖拽开始时，生成一个半透明跟随鼠标的图像
-func _get_drag_data(at_position: Vector2) -> Variant:
+func _get_drag_data(_at_position: Vector2) -> Variant:
 	var preview = TextureRect.new()
 	preview.texture = texture
-	preview.size = size
+	# ⚠️ 让预览图的大小和真实尺寸一样大
+	preview.size = Vector2(50 * my_data.grid_size.x, 50 * my_data.grid_size.y)
 	preview.modulate.a = 0.7
 	set_drag_preview(preview)
-	return self # 把自己传给格子
+	return self

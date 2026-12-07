@@ -3,11 +3,15 @@
 [ext_resource type="Script" uid="uid://8bbvkjjm4my5" path="res://scripts/ui/tower_map_ui.gd" id="1_uv74v"]
 
 [node name="TowerMapUI" type="CanvasLayer" unique_id=1824268136]
+layer = 10
 script = ExtResource("1_uv74v")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2030069453]
-offset_right = 960.0
-offset_bottom = 540.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.16445974, 0.16445976, 0.16445968, 1)
 
 [node name="Control" type="Control" parent="." unique_id=1192065435]

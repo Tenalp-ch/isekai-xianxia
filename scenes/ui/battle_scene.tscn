@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cb5s3o5rasxrh" path="res://scripts/ui/battle_scene.gd" id="1_pol0f"]
 
-[node name="BattleScene" type="Control" unique_id=1281155536]
+[node name="BattleScene" type="Control" unique_id=1281155536 groups=["battle_scene"]]
+z_index = -1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

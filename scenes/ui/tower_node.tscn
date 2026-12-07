@@ -5,7 +5,7 @@
 [sub_resource type="Theme" id="Theme_p5pig"]
 
 [node name="TowerNode" type="TextureButton" unique_id=1113472793]
-custom_minimum_size = Vector2(50, 50)
+custom_minimum_size = Vector2(12, 12)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -13,8 +13,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -20.0
 offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_right = -8.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_p5pig")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnmggier2cfr4"
-path="res://.godot/imported/grass-dirt01.png-84c05847e95c05cab3b5c37bf0b097fc.ctex"
+uid="uid://du0jtncbw2pp4"
+path="res://.godot/imported/tile-dark-light-grass1.png-a1c85b820a0a93ffefcb5692e249189d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/tile/grass-dirt01.png"
-dest_files=["res://.godot/imported/grass-dirt01.png-84c05847e95c05cab3b5c37bf0b097fc.ctex"]
+source_file="res://assets/sprites/tile/tile-dark-light-grass1.png"
+dest_files=["res://.godot/imported/tile-dark-light-grass1.png-a1c85b820a0a93ffefcb5692e249189d.ctex"]
 
 [params]
 

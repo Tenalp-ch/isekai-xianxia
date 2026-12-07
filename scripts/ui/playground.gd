@@ -4,37 +4,39 @@ const TOWER_UI_SCENE = preload("res://scenes/ui/tower_map_ui.tscn")
 var tower_ui_instance: CanvasLayer = null
 
 func _ready() -> void:
-	# 确保玩家解冻
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
 		player.unfreeze_player()
-	
-	# 如果处于爬塔状态，直接弹出 UI 并冻结玩家
-	if TowerManager.is_tower_active:
-		if player:
-			player.freeze_player()
-		open_tower_ui()
 
 func open_tower_ui() -> void:
-	if tower_ui_instance: return
+	print("👉 1. 成功进入 open_tower_ui 函数")
+	
+	if tower_ui_instance: 
+		print("❌ 拦截：tower_ui_instance 已经有值了，说明之前生成过！")
+		return 
+	
+	print("👉 2. 准备重置进度并实例化 UI")
+	
 	
 	tower_ui_instance = TOWER_UI_SCENE.instantiate()
 	add_child(tower_ui_instance)
-	print("进入爬塔模式，玩家已冻结")
+	print("👉 3. UI 成功添加到场景树")
 	
-	# 连接爬塔UI的撤退信号
+	var player = get_tree().get_first_node_in_group("player")
+	if player: 
+		player.freeze_player()
+		print("👉 4. 玩家已冻结")
+	else:
+		print("❌ 找不到玩家，检查一下玩家有没有加入 player 组")
+	
 	tower_ui_instance.tower_exited.connect(_on_tower_exited)
 
 func _on_tower_exited() -> void:
-	# 只有玩家撤退或打Boss时，才彻底退出爬塔
-	TowerManager.is_tower_active = false
-	TowerManager.reset_progress()
-	
+	print("👉 大地图：收到退出爬塔信号，准备解冻玩家！") # ⚠️ 确认有没有这句
 	if tower_ui_instance:
 		tower_ui_instance.queue_free()
 		tower_ui_instance = null
 		
 	var player = get_tree().get_first_node_in_group("player")
-	if player:
+	if player: 
 		player.unfreeze_player()
-	print("退出爬塔模式，恢复大地图探索")

@@ -10,6 +10,7 @@ size = Vector2(16, 32)
 size = Vector2(18, 22)
 
 [node name="Player" type="CharacterBody2D" unique_id=2001329100 groups=["player"]]
+z_index = 1
 script = ExtResource("1_yewv4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1803700338]

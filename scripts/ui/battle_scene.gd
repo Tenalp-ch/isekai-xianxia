@@ -1,4 +1,5 @@
 extends Control
+signal battle_finished(is_victory: bool)
 
 @onready var player_hp_bar: ProgressBar = $PlayerHP
 @onready var enemy_hp_bar: ProgressBar = $EnemyHP
@@ -33,6 +34,35 @@ func generate_grid_slots() -> void:
 		$PlayerGrid.add_child(slot)
 
 # ⚠️ 核心升级：读取全局背包
+# 网格总列数（必须在检查器里把 PlayerGrid 的 Columns 设为 4）
+var grid_columns: int = 4
+var grid_total: int = 16
+
+# 判断指定的区域能不能放下物品
+func can_place_item(start_index: int, item_size: Vector2i) -> bool:
+	# ⚠️ 用 int() 包裹一下，避免黄色警告
+	var start_row = int(start_index / grid_columns)
+	var start_col = start_index % grid_columns
+	# ... 下面的代码不变 ...
+	
+	# 1. 检查是否超出右边边界
+	if start_col + item_size.x > grid_columns:
+		return false
+		
+	# 2. 检查是否超出下边界
+	if start_row + item_size.y > grid_total / grid_columns:
+		return false
+		
+	# 3. 遍历被这个物品覆盖的所有格子，看有没有被占用
+	for y in range(item_size.y):
+		for x in range(item_size.x):
+			var current_idx = start_index + x + (y * grid_columns)
+			var slot = $PlayerGrid.get_child(current_idx)
+			
+			if slot.is_occupied or slot.item_in_slot != null:
+				return false # 只要有一个格子被占，就不让放
+				
+	return true
 func load_inventory_to_tray() -> void:
 	# 遍历玩家背包里的所有物品
 	for item_data in InventoryManager.items:
@@ -94,13 +124,17 @@ func check_battle_end() -> void:
 		is_battle_over = true
 		battle_log.add_text("🎉 胜利！\n")
 		
-		await get_tree().create_timer(2.0).timeout
-		
-		if TowerManager.current_node_id == "boss":
-			TowerManager.is_tower_active = false 
-			TowerManager.reset_progress()
-			battle_log.add_text("地下城通关！返回大地图...\n")
-		else:
-			battle_log.add_text("返回爬塔地图...\n")
+		# 战利品掉落（保留你之前写的）
+		var loot_data = load("res://data/items/wood_shield.tres")
+		if loot_data:
+			InventoryManager.add_item(loot_data, 1)
 			
-		get_tree().change_scene_to_file("res://scenes/levels/playground.tscn")
+		await get_tree().create_timer(2.0).timeout
+		# ⚠️ 核心：只发信号，不切场景
+		battle_finished.emit(true)
+		
+	elif player_hp <= 0 and not is_battle_over:
+		is_battle_over = true
+		battle_log.add_text("💀 失败！\n")
+		await get_tree().create_timer(2.0).timeout
+		battle_finished.emit(false)
