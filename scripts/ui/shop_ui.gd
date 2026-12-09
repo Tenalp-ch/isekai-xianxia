@@ -58,9 +58,18 @@ func _on_sell_crop() -> void:
 		print("❌ 背包里没有萝卜可以卖！")
 
 func _on_close_pressed() -> void:
-	# 恢复玩家移动
+	# 恢复玩家移动/交互，然后把商店自己从场景树里移除
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
-		player.set_physics_process(true)
-	# 摧毁自己
+		if player.has_method("unfreeze_player"):
+			player.unfreeze_player()
+		else:
+			player.set_physics_process(true)
 	queue_free()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# 支持 ESC 关闭商店；拦住输入，避免同一次按键又触发场景里的其他交互
+	if event.is_action_pressed("ui_cancel"):
+		_on_close_pressed()
+		get_viewport().set_input_as_handled()

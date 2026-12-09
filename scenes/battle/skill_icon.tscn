@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/skill_icon.gd" id="1_icon"]
+
+[node name="SkillIcon" type="Panel"]
+custom_minimum_size = Vector2(68, 24)
+script = ExtResource("1_icon")

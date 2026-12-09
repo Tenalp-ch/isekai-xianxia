@@ -1,15 +1,12 @@
 extends StaticBody2D
 
-# 当玩家按空格交互时触发
-func interact() -> void:
-	print("打开了商人界面")
-	
-	# 获取主场景（playground）
-	var current_scene = get_tree().current_scene
-	if current_scene.has_method("open_shop"):
-		current_scene.open_shop()
+## 可交互 NPC。目前商人 NPC 只负责打开商店。
+## 注意：冻结/解冻玩家由 open_shop() 内部处理；
+## 如果场景没有 open_shop()，这里只提示，绝不冻结玩家，避免卡死。
 
-	# 锁住玩家移动
-	var player = get_tree().get_first_node_in_group("player")
-	if player:
-		player.set_physics_process(false)
+func interact() -> void:
+	var current_scene = get_tree().current_scene
+	if current_scene and current_scene.has_method("open_shop"):
+		current_scene.open_shop()
+	else:
+		push_warning("NPC：当前场景没有 open_shop()，无法打开商店")

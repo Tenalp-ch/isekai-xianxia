@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dsfdmfpd8yn4q"]
 
-[ext_resource type="Script" uid="uid://soinpotbi31k" path="res://data/items/item_data.gd" id="1_7jo3k"]
+[ext_resource type="Script" uid="uid://soinpotbi31k" path="res://scripts/systems/item_data.gd" id="1_7jo3k"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_x6qyr"]
 size = Vector2(16, 16)

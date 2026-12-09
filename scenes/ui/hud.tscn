@@ -6,11 +6,36 @@
 layer = 10
 script = ExtResource("1_kw0id")
 
+[node name="HPLabel" type="Label" parent="."]
+offset_left = 56.0
+offset_top = 8.0
+offset_right = 74.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 8
+text = "HP"
+
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=94727319]
 offset_left = 76.0
-offset_top = 10.0
+offset_top = 8.0
 offset_right = 176.0
-offset_bottom = 37.0
+offset_bottom = 24.0
+
+[node name="MPLabel" type="Label" parent="."]
+offset_left = 56.0
+offset_top = 27.0
+offset_right = 74.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 8
+text = "MP"
+
+[node name="MPBar" type="ProgressBar" parent="."]
+offset_left = 76.0
+offset_top = 27.0
+offset_right = 176.0
+offset_bottom = 40.0
+modulate = Color(0.55, 0.72, 1, 1)
+show_percentage = false
+value = 100
 
 [node name="GoldLabel" type="Label" parent="." unique_id=1575425915]
 offset_left = 198.0
@@ -19,8 +44,24 @@ offset_right = 256.0
 offset_bottom = 37.0
 text = "金币：0"
 
+[node name="TeamLabel" type="Label" parent="."]
+offset_left = 260.0
+offset_top = 14.0
+offset_right = 390.0
+offset_bottom = 37.0
+text = "队伍 2 人 · 战力 0"
+
 [node name="TimeSwitchBtn" type="Button" parent="." unique_id=241982254]
 offset_left = 394.0
 offset_top = 2.0
-offset_right = 489.0
+offset_right = 544.0
 offset_bottom = 17.0
+theme_override_font_sizes/font_size = 10
+
+[node name="TeamBtn" type="Button" parent="."]
+offset_left = 550.0
+offset_top = 2.0
+offset_right = 612.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 9
+text = "队伍(T)"

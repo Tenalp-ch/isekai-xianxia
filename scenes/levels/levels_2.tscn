@@ -1,14 +1,13 @@
 [gd_scene format=4 uid="uid://ynghbfm4dpwv"]
 
-[ext_resource type="PackedScene" uid="uid://duo2rnm70p6uq" path="res://scenes/characters/player.tscn" id="1_0k3gm"]
-[ext_resource type="Script" uid="uid://md27ovl845bu" path="res://scripts/ui/playground.gd" id="1_70b81"]
+[ext_resource type="Script" uid="uid://md27ovl845bu" path="res://scripts/levels/playground.gd" id="1_70b81"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="2_vef74"]
 [ext_resource type="Texture2D" uid="uid://upu83ude63e2" path="res://assets/sprites/tile/tile-grass-dirt1.png" id="4_70b81"]
 [ext_resource type="Script" uid="uid://cjk8nronimk5r" path="res://addons/TileMapDual/tile_map_dual.gd" id="4_ventg"]
 [ext_resource type="PackedScene" uid="uid://c7cfsxurt6bqj" path="res://scenes/characters/npc.tscn" id="5_nmiqq"]
 [ext_resource type="PackedScene" uid="uid://b36mrcddv54f6" path="res://scenes/props/pickup_item.tscn" id="7_031jn"]
 [ext_resource type="PackedScene" uid="uid://bv4yoc13fsqjt" path="res://scenes/ui/inventory_ui.tscn" id="8_xbweg"]
-[ext_resource type="Script" uid="uid://brfmxcoypcw26" path="res://scripts/ui/hud.gd" id="9_2jcqa"]
+[ext_resource type="PackedScene" uid="uid://hrov75025cdq" path="res://scenes/ui/hud.tscn" id="9_hud"]
 [ext_resource type="PackedScene" uid="uid://f8utmy1ldtu5" path="res://scenes/levels/portal.tscn" id="10_vef74"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ventg"]
@@ -125,8 +124,6 @@ sources/1 = SubResource("TileSetAtlasSource_ventg")
 [node name="Levels_2" type="Node2D" unique_id=391628089]
 script = ExtResource("1_70b81")
 
-[node name="Player" parent="." unique_id=2001329100 instance=ExtResource("1_0k3gm")]
-
 [node name="TileMapDual" type="TileMapLayer" parent="." unique_id=1073672248]
 z_index = -1
 material = ExtResource("2_vef74")
@@ -144,14 +141,7 @@ position = Vector2(97, 172)
 
 [node name="InventoryUI" parent="." unique_id=1588034300 instance=ExtResource("8_xbweg")]
 
-[node name="HUILayer" type="CanvasLayer" parent="." unique_id=1996757036]
-script = ExtResource("9_2jcqa")
-
-[node name="ProgressBar" type="ProgressBar" parent="HUILayer" unique_id=151433175]
-offset_left = 123.0
-offset_top = 18.0
-offset_right = 223.0
-offset_bottom = 45.0
+[node name="HUDLayer" parent="." unique_id=194815923 instance=ExtResource("9_hud")]
 
 [node name="SpawnRight" type="Marker2D" parent="." unique_id=1611147893]
 position = Vector2(38, 210)

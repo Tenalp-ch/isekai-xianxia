@@ -36,29 +36,29 @@ offset_top = 2.0
 offset_right = 20.0
 offset_bottom = 25.0
 grow_horizontal = 2
-text = "shop"
+text = "商店"
 
 [node name="GoldLabel" type="Label" parent="Panel" unique_id=1065940827]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -51.0
+offset_left = -100.0
 offset_top = 3.0
-offset_right = -4.0
+offset_right = -10.0
 offset_bottom = 26.0
 grow_horizontal = 0
-text = "gold:0"
+text = "金币: 0"
 
 [node name="BuyList" type="VBoxContainer" parent="Panel" unique_id=1316577432]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 1.0
-offset_top = -126.0
-offset_right = 41.0
-offset_bottom = -86.0
+offset_left = 24.0
+offset_top = -150.0
+offset_right = 260.0
+offset_bottom = -100.0
 grow_vertical = 0
 
 [node name="SellList" type="VBoxContainer" parent="Panel" unique_id=1311488095]
@@ -66,10 +66,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 3.0
-offset_top = -44.0
-offset_right = 43.0
-offset_bottom = -4.0
+offset_left = 24.0
+offset_top = -90.0
+offset_right = 260.0
+offset_bottom = -40.0
 grow_vertical = 0
 
 [node name="Button" type="Button" parent="Panel" unique_id=129760549]

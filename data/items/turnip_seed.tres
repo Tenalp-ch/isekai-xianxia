@@ -9,5 +9,4 @@ script = ExtResource("1_l8mjs")
 id = "turnip_seed"
 name = "萝卜种子"
 icon = SubResource("PlaceholderTexture2D_r37rj")
-is_consumable = true
 metadata/_custom_type_script = "uid://soinpotbi31k"

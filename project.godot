@@ -23,6 +23,9 @@ SceneManager="*uid://dc2pliymiv5bj"
 TimeManager="*uid://50fnb086k1g5"
 GameState="*uid://cx6yk2rn4pkwq"
 FarmManager="*uid://drej04lc8psx1"
+SaveManager="*uid://ddnv3ljn8vbjb"
+TeamManager="*res://autoload/team_manager.gd"
+BattleManager="*res://autoload/battle_manager.gd"
 
 [display]
 
@@ -34,6 +37,10 @@ window/stretch/scale_mode="integer"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/TileMapDual/plugin.cfg")
+
+[gui]
+
+theme/custom_font="res://data/fonts/ui_font.tres"
 
 [input]
 

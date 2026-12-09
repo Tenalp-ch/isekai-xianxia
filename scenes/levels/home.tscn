@@ -131,7 +131,18 @@ godot_4_3_compatibility = false
 metadata/_custom_type_script = "uid://cjk8nronimk5r"
 
 [node name="FarmArea" type="Node2D" parent="." unique_id=299916144]
+position = Vector2(400, 340)
 
 [node name="TileGrid" type="Node2D" parent="FarmArea" unique_id=676296851]
 
 [node name="HUDLayer" parent="." unique_id=1121072591 instance=ExtResource("6_yskkl")]
+
+[node name="FarmUI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="ToolLabel" type="Label" parent="FarmUI"]
+offset_left = 8.0
+offset_top = 44.0
+offset_right = 360.0
+offset_bottom = 65.0
+text = "工具：锄地    [1] 锄地  [2] 浇水  [3] 播种  [右键] 收获"

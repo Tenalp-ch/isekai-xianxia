@@ -7,7 +7,7 @@ size = Vector2(8, 8)
 
 [resource]
 script = ExtResource("1_ny8vc")
-id = "potiong_hp"
+id = "potion_hp"
 name = "血瓶"
 icon = SubResource("PlaceholderTexture2D_olooa")
 is_consumable = true

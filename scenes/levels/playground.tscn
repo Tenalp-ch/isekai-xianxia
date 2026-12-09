@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://ctb24iuvvxcbk"]
 
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="1_o8weq"]
-[ext_resource type="Script" uid="uid://md27ovl845bu" path="res://scenes/levels/playground.gd" id="1_vmfr1"]
+[ext_resource type="Script" uid="uid://md27ovl845bu" path="res://scripts/levels/playground.gd" id="1_vmfr1"]
 [ext_resource type="Script" uid="uid://cjk8nronimk5r" path="res://addons/TileMapDual/tile_map_dual.gd" id="3_c53nr"]
 [ext_resource type="Texture2D" uid="uid://upu83ude63e2" path="res://assets/sprites/tile/tile-grass-dirt1.png" id="4_p5pig"]
 [ext_resource type="Texture2D" uid="uid://bm4tg70cpqdu3" path="res://assets/sprites/tile/tongyong.png" id="5_0qlaq"]
@@ -326,6 +326,12 @@ y_sort_enabled = true
 [node name="Slime" parent="Entities" unique_id=1107506167 instance=ExtResource("6_0qlaq")]
 position = Vector2(293, 0)
 
+[node name="WeakSlime" parent="Entities" unique_id=165410315 instance=ExtResource("6_0qlaq")]
+position = Vector2(600, 250)
+encounter_id = "slime_single"
+chase_enabled = false
+patrol_enabled = false
+
 [node name="Merchant" parent="Entities" unique_id=1211742287 instance=ExtResource("5_y4d5c")]
 position = Vector2(196, 258)
 
@@ -345,5 +351,6 @@ position = Vector2(824, 271)
 [node name="InventoryUI" parent="." unique_id=1588034300 instance=ExtResource("8_kgnh5")]
 
 [node name="DialogueUI" parent="." unique_id=1657414751 instance=ExtResource("6_63r6y")]
+visible = false
 
 [node name="HUDLayer" parent="." unique_id=1121072591 instance=ExtResource("14_vmfr1")]

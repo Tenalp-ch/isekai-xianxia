@@ -16,21 +16,21 @@ func heal(amount: int) -> void:
 	hp_changed.emit(current_hp, max_hp)
 	print("回血成功！当前血量：", current_hp)
 
-# ⚠️ 新增：这就是你报错说找不到的函数
+# 增加金币（amount 可以为负数表示扣钱），并保证金币不会小于 0
 func add_gold(amount: int) -> void:
-	gold += amount
+	gold = max(0, gold + amount)
 	gold_changed.emit(gold)
-	print("💰 获得金币：", amount, "，当前总金币：", gold)
+	print("💰 金币变化：", amount, "，当前总金币：", gold)
+
 var base_power: int = 30
 
-# 动态计算玩家战力
+# 动态计算玩家战力：装备数量也要计入
 func get_player_power() -> int:
 	var total_power = base_power
-	# 遍历背包，根据武器增加战力（假设物品里有 damage 属性）
 	for item in InventoryManager.items:
+		var amount: int = InventoryManager.items[item]
 		if item.damage > 0:
-			total_power += 20
-		# 装备了盾牌加防御
+			total_power += 20 * amount
 		if item.armor > 0:
-			total_power += 10
+			total_power += 10 * amount
 	return total_power

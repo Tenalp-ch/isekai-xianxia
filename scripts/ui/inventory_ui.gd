@@ -48,23 +48,20 @@ func refresh_ui() -> void:
 # 处理点击物品的逻辑
 func _on_item_clicked(data: ItemData) -> void:
 	print("UI 接收到点击信号，准备消耗物品：", data.name)
-	
-	# 1. 判断是否可消耗
-	if data.is_consumable:
-		# 2. 判断背包里是否真的有这个物品，且数量大于0
-		if InventoryManager.items.has(data) and InventoryManager.items[data] > 0:
-			
-			# 3. 呼叫全局玩家数据加血
-			PlayerStats.heal(data.heal_amount)
-			
-			# 4. 背包数量减 1
-			InventoryManager.items[data] -= 1
-			
-			# 5. 如果数量归零，彻底从字典删掉
-			if InventoryManager.items[data] <= 0:
-				InventoryManager.items.erase(data)
-				
-			# 6. ⚠️ 通知全局，数据变了！这会自动触发上面的 _on_inventory_changed 来刷新 UI
-			InventoryManager.inventory_changed.emit()
+
+	if not data.is_consumable:
+		print("这个东西不能直接使用")
+		return
+
+	# 治疗类消耗品：给队伍里血量比例最低的成员使用（不局限于玩家单体）
+	if data.heal_amount > 0:
+		var target := TeamManager.get_lowest_hp_member()
+		if target == "":
+			print("队伍状态良好，不需要治疗")
+			return
+
+		TeamManager.set_hp(target, TeamManager.get_hp(target) + data.heal_amount)
+		InventoryManager.remove_item(data, 1)
+		print("对 ", target, " 使用了 ", data.name, "，回复 ", data.heal_amount, " 点生命")
 	else:
-		print("这个东西不能吃！")
+		print("这个消耗品还没有配置使用效果")

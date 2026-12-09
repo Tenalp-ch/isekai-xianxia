@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_slot.gd" id="1_slot"]
+
+[node name="BattleSlot" type="Panel"]
+custom_minimum_size = Vector2(36, 34)
+script = ExtResource("1_slot")
