@@ -10,8 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://bv4yoc13fsqjt" path="res://scenes/ui/inventory_ui.tscn" id="8_xbweg"]
 [ext_resource type="Script" uid="uid://brfmxcoypcw26" path="res://scripts/ui/hud.gd" id="9_2jcqa"]
 [ext_resource type="PackedScene" uid="uid://f8utmy1ldtu5" path="res://scenes/levels/portal.tscn" id="10_vef74"]
-[ext_resource type="PackedScene" uid="uid://b1xj5dj6x2wlf" path="res://scenes/levels/combat_zone.tscn" id="11_nmiqq"]
-[ext_resource type="Texture2D" uid="uid://dim0l7e05c3i0" path="res://assets/sprites/tile/tile-single.png" id="12_ventg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ventg"]
 texture = ExtResource("4_70b81")
@@ -124,30 +122,6 @@ terrain_set_0/terrain_2/name = "FG -tile-grass-dirt1.png"
 terrain_set_0/terrain_2/color = Color(0.46875, 0.5, 0.25, 1)
 sources/1 = SubResource("TileSetAtlasSource_ventg")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nmiqq"]
-texture = ExtResource("12_ventg")
-0:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-0:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-0:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-1:4/0 = 0
-2:4/0 = 0
-3:4/0 = 0
-1:5/0 = 0
-2:5/0 = 0
-3:5/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_f2j42"]
-sources/1 = SubResource("TileSetAtlasSource_nmiqq")
-
 [node name="Levels_2" type="Node2D" unique_id=391628089]
 script = ExtResource("1_70b81")
 
@@ -186,11 +160,3 @@ position = Vector2(38, 210)
 position = Vector2(-42, 178)
 target_scene_path = "uid://ctb24iuvvxcbk"
 target_spawn_name = "SpawnLeft"
-
-[node name="CombatZone" parent="." unique_id=1810782914 instance=ExtResource("11_nmiqq")]
-position = Vector2(619, 118)
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=550607738]
-z_index = -1
-tile_map_data = PackedByteArray("AAAIAAYAAQABAAQAAAAFAAYAAQABAAQAAAARAAAAAQABAAQAAAAVAAEAAQABAAQAAAAPAP7/AQACAAQAAAALAP7/AQACAAQAAAAXAP7/AQACAAQAAAATAA8AAQACAAQAAAAUABMAAQACAAQAAAALABUAAQACAAQAAAAHABMAAQACAAQAAAAcABkAAQACAAQAAAApABQAAQACAAQAAAA=")
-tile_set = SubResource("TileSet_f2j42")

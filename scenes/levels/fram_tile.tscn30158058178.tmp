@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bficwka2asp6x"]
+
+[ext_resource type="Script" uid="uid://ychjb0vaabd1" path="res://scripts/levels/fram_tile.gd" id="1_6vr1m"]
+
+[node name="FramTile" type="Node2D" unique_id=701354976]
+script = ExtResource("1_6vr1m")
+
+[node name="GroudSprite" type="Sprite2D" parent="." unique_id=1159350384]
+
+[node name="HighLightSprite" type="Sprite2D" parent="." unique_id=2018236952]
+
+[node name="CropSprite" type="Sprite2D" parent="." unique_id=1652629797]

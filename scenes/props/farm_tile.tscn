@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bficwka2asp6x"]
+
+[ext_resource type="Script" uid="uid://ychjb0vaabd1" path="res://scripts/props/farm_tile.gd" id="1_njpk2"]
+[ext_resource type="Texture2D" uid="uid://b7sgg45b44qcb" path="res://assets/sprites/items/wupinty.png" id="2_kp2r3"]
+
+[node name="FarmTile" type="Node2D" unique_id=701354976]
+script = ExtResource("1_njpk2")
+
+[node name="GroundSprite" type="Sprite2D" parent="." unique_id=1159350384]
+modulate = Color(0.26116845, 0.16946492, 0.049607784, 1)
+texture = ExtResource("2_kp2r3")
+
+[node name="HighlightSprite" type="Sprite2D" parent="." unique_id=2018236952]
+modulate = Color(0.17746657, 0.10453539, 0.04763551, 1)
+
+[node name="CropSprite" type="Sprite2D" parent="." unique_id=1652629797]
+modulate = Color(0.85490197, 0.85490197, 0.85490197, 0.52156866)

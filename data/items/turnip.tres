@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c32yow4e6qqhs"]
+
+[ext_resource type="Script" uid="uid://soinpotbi31k" path="res://scripts/systems/item_data.gd" id="1_cgy4x"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mc8h8"]
+
+[resource]
+script = ExtResource("1_cgy4x")
+id = "turnip"
+name = "萝卜"
+icon = SubResource("PlaceholderTexture2D_mc8h8")
+is_consumable = true
+metadata/_custom_type_script = "uid://soinpotbi31k"

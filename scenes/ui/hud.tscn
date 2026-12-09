@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://hrov75025cdq"]
+
+[ext_resource type="Script" uid="uid://brfmxcoypcw26" path="res://scripts/ui/hud.gd" id="1_kw0id"]
+
+[node name="HUDLayer" type="CanvasLayer" unique_id=1121072591]
+layer = 10
+script = ExtResource("1_kw0id")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=94727319]
+offset_left = 76.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 37.0
+
+[node name="GoldLabel" type="Label" parent="." unique_id=1575425915]
+offset_left = 198.0
+offset_top = 14.0
+offset_right = 256.0
+offset_bottom = 37.0
+text = "金币：0"
+
+[node name="TimeSwitchBtn" type="Button" parent="." unique_id=241982254]
+offset_left = 394.0
+offset_top = 2.0
+offset_right = 489.0
+offset_bottom = 17.0

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dp6qqri01xutv"]
+
+[ext_resource type="Script" uid="uid://bwrsb7gmkrx87" path="res://scripts/moster/slime.gd" id="1_xbk5l"]
+[ext_resource type="Texture2D" uid="uid://ox0nefve6uxf" path="res://assets/sprites/characters/player.png" id="2_fa454"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5pig"]
+size = Vector2(23, 49)
+
+[node name="Slime" type="CharacterBody2D" unique_id=1107506167]
+script = ExtResource("1_xbk5l")
+monster_power = 99999
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1916559257]
+texture = ExtResource("2_fa454")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1082695110]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_p5pig")

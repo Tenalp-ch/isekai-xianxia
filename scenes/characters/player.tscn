@@ -1,27 +1,42 @@
 [gd_scene format=3 uid="uid://duo2rnm70p6uq"]
 
 [ext_resource type="Script" uid="uid://ckh2id5sq70q0" path="res://scripts/characters/player.gd" id="1_yewv4"]
-[ext_resource type="Texture2D" uid="uid://ox0nefve6uxf" path="res://assets/sprites/characters/player.png" id="2_76oj4"]
+[ext_resource type="Texture2D" uid="uid://c8tlylimlf2dd" path="res://assets/sprites/characters/npc_nyla.png" id="2_yewv4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3e1h7"]
-size = Vector2(16, 32)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p5pig"]
+radius = 6.0
+height = 12.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_77814"]
-size = Vector2(18, 22)
+size = Vector2(16, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yewv4"]
 
 [node name="Player" type="CharacterBody2D" unique_id=2001329100 groups=["player"]]
-z_index = 1
+y_sort_enabled = true
 script = ExtResource("1_yewv4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1803700338]
-texture = ExtResource("2_76oj4")
+texture = ExtResource("2_yewv4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1268456951]
-shape = SubResource("RectangleShape2D_3e1h7")
+position = Vector2(0, 13)
+shape = SubResource("CapsuleShape2D_p5pig")
+debug_color = Color(0, 0.6, 0.69803923, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1344744788]
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=864504449]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=2145315602]
+visible = false
+position = Vector2(0, 10.5)
 shape = SubResource("RectangleShape2D_77814")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=574752831]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=14439358]
+visible = false
+position = Vector2(10, 2)
+shape = SubResource("RectangleShape2D_yewv4")

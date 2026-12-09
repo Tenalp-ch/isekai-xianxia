@@ -20,14 +20,16 @@ DialogueManager="*uid://bcii56ak035a0"
 InventoryManager="*uid://dvosfi64mtvd0"
 PlayerStats="*uid://cqh33wmoosjct"
 SceneManager="*uid://dc2pliymiv5bj"
-TowerManager="*uid://bopbd6s4lus6l"
+TimeManager="*uid://50fnb086k1g5"
+GameState="*uid://cx6yk2rn4pkwq"
+FarmManager="*uid://drej04lc8psx1"
 
 [display]
 
-window/size/viewport_width=960
-window/size/viewport_height=540
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
 
 [editor_plugins]
 

@@ -1,21 +1,17 @@
-class_name BattleItem # 必须要有这行，否则系统不认它
+class_name BattleItem
 extends TextureRect
 
-var my_data: ItemData
+var my_data: ItemData # 记录自己的物品数据
+var current_cd: float = 0.0
 
-func setup(data: ItemData) -> void:
+func setup(data: ItemData):
 	my_data = data
-	texture = data.icon
-	custom_minimum_size = Vector2(50, 50)
-	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	texture = data.icon # 显示图片（如果没图片就是白块）
 
-# 拖拽开始时，生成一个半透明跟随鼠标的图像
-func _get_drag_data(_at_position: Vector2) -> Variant:
+# 发起拖拽
+func _get_drag_data(at_position):
 	var preview = TextureRect.new()
 	preview.texture = texture
-	# ⚠️ 让预览图的大小和真实尺寸一样大
-	preview.size = Vector2(50 * my_data.grid_size.x, 50 * my_data.grid_size.y)
-	preview.modulate.a = 0.7
+	preview.size = size
 	set_drag_preview(preview)
 	return self

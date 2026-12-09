@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cs24lxacl7xy3" path="res://scripts/ui/inventory_ui.gd" id="1_7nagc"]
 
 [node name="InventoryUI" type="CanvasLayer" unique_id=1588034300]
+layer = 50
 script = ExtResource("1_7nagc")
 
 [node name="Panel" type="Panel" parent="." unique_id=1239976435]
